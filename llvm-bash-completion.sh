@@ -80,7 +80,7 @@ _llvm()
     local IFS=$' \t\n' cur cur_o prev prev_o prev2 preo
     local cmd=${1##*/} cmd1=$1 cmd2 words comp_line2 help args arr i v
     _llvm_header
-    if [[ $cmd == @(f18-parse-demo|lldb-dap|llvm-lib|llvm-ml) ]]; then
+    if [[ $cmd == @(f18-parse-demo|lldb-dap|llvm-lib|llvm-ml|llvm-ml64) ]]; then
         help=$( $cmd1 -help 2>&1 )
     elif [[ $cmd == llvm-rc ]]; then
         help=$( $cmd1 /? 2>&1 )
@@ -124,7 +124,7 @@ _llvm_subcommand()
                 words=$(<<< $help sed -En '/^Subcommands:/,/\a/{ //d; s/:.*$//; p }') ;;
             llvm-lto2)
                 words=$(<<< $help sed -En 's/^Available (sub)?commands: //; s/[ ,]+/\n/; p') ;;
-            clang-refactor | llvm-pdbutil | llvm-profdata | llvm-remarkutil | llvm-xray)
+            clang-refactor | llvm-pdbutil | llvm-profdata | llvm-remarkutil | llvm-xray | llvm-ctxprof-util | llvm-ir2vec)
                 words=$(<<< $help sed -En '/SUBCOMMANDS:/,/OPTIONS:/{ //d; s/^ *([^ ]+) *- .*$/\1/p }') ;;
             diagtool)
                 words=$(<<< $help sed -E '1d; s/^\s*([^ ]+).*/\1/') ;;
@@ -159,36 +159,39 @@ _llvm_subcommand()
 }
 
 complete -o default -o bashdefault -F _llvm \
-amdgpu-arch analyze-build bbc bugpoint c-index-test \
-clang-apply-replacements clang-change-namespace clang-check clang-cl \
-clang-cpp clang-doc clang-extdef-mapping clang-format clang-include-cleaner \
-clang-include-fixer clang-installapi clang-linker-wrapper clang-move \
-clang-nvlink-wrapper clang-offload-bundler clang-offload-packager clang-pseudo \
-clang-query clang-refactor clang-rename clang-reorder-fields clang-repl \
-clang-scan-deps clang-tblgen clang-tidy clangd dsymutil f18-parse-demo \
-find-all-symbols fir-opt flang-new git-clang-format intercept-build \
-ld.lld ld64.lld llc lld-link lldb lldb-dap lldb-instr \
-lli llvm-addr2line llvm-ar llvm-as llvm-bcanalyzer llvm-bitcode-strip llvm-bolt \
-llvm-bolt-heatmap llvm-boltdiff llvm-c-test llvm-cat llvm-cfi-verify llvm-config \
-llvm-cvtres llvm-cxxdump llvm-cxxfilt llvm-cxxmap llvm-debuginfo-analyzer \
-llvm-debuginfod llvm-debuginfod-find llvm-diff llvm-dis llvm-dlltool llvm-dwarfdump \
-llvm-dwarfutil llvm-dwp llvm-exegesis llvm-extract llvm-gsymutil llvm-ifs \
-llvm-install-name-tool llvm-jitlink llvm-lib llvm-libtool-darwin llvm-link llvm-lipo \
-llvm-lto llvm-mc llvm-mca llvm-ml llvm-modextract llvm-mt llvm-nm \
-llvm-objcopy llvm-objdump llvm-opt-report llvm-otool \
-llvm-profgen llvm-ranlib llvm-rc llvm-readelf llvm-readobj llvm-readtapi llvm-reduce \
-llvm-rtdyld llvm-sim llvm-size llvm-split llvm-stress llvm-strings \
-llvm-strip llvm-symbolizer llvm-tblgen llvm-tli-checker llvm-undname llvm-windres \
-merge-fdata mlir-cpu-runner mlir-linalg-ods-yaml-gen \
-mlir-lsp-server mlir-minimal-opt mlir-minimal-opt-canonicalize mlir-opt mlir-pdll \
-mlir-pdll-lsp-server mlir-query mlir-reduce mlir-tblgen mlir-transform-opt \
-mlir-translate modularize nvptx-arch opt perf2bolt pp-trace reduce-chunk-list \
-run-clang-tidy sancov sanstats scan-build scan-build-py scan-view tblgen-lsp-server \
-tblgen-to-irdl tco verify-uselistorder wasm-ld
+amdgpu-arch analyze-build bbc c-index-test clang-apply-replacements \
+clang-change-namespace clang-check clang-cl clang-cpp clang-doc \
+clang-extdef-mapping clang-format clang-include-cleaner clang-include-fixer \
+clang-installapi clang-linker-wrapper clang-move clang-nvlink-wrapper \
+clang-offload-bundler clang-offload-packager clang-query clang-reorder-fields \
+clang-repl clang-scan-deps clang-ssaf-analyzer clang-ssaf-format clang-ssaf-linker \
+clang-sycl-linker clang-tblgen clang-tidy clangd dsymutil f18-parse-demo \
+find-all-symbols fir-lsp-server fir-opt flang flang-23 flang-new git-clang-format \
+intercept-build ld.lld ld64.lld llc lld-link lldb lldb-dap lldb-instr lldb-tblgen \
+lli llubi llvm-addr2line llvm-ar llvm-as llvm-bcanalyzer llvm-bitcode-strip \
+llvm-bolt llvm-bolt-binary-analysis llvm-bolt-heatmap llvm-boltdiff llvm-c-test \
+llvm-cas llvm-cat llvm-cfi-verify llvm-cgdata llvm-config llvm-cvtres llvm-cxxdump \
+llvm-cxxfilt llvm-cxxmap llvm-debuginfo-analyzer llvm-debuginfod \
+llvm-debuginfod-find llvm-diff llvm-dis llvm-dlltool llvm-dwarfdump llvm-dwarfutil \
+llvm-dwp llvm-exegesis llvm-extract llvm-extract-bundle-entry llvm-gpu-loader \
+llvm-gsymutil llvm-ifs llvm-install-name-tool llvm-jitlink llvm-lib \
+llvm-libtool-darwin llvm-link llvm-lipo llvm-lto llvm-mc llvm-mca llvm-ml \
+llvm-ml64 llvm-modextract llvm-mt llvm-nm llvm-objcopy llvm-objdump \
+llvm-offload-binary llvm-offload-wrapper llvm-opt-report llvm-otool llvm-profgen \
+llvm-ranlib llvm-rc llvm-readelf llvm-readobj llvm-readtapi llvm-reduce \
+llvm-rtdyld llvm-sim llvm-size llvm-split llvm-stress llvm-strings llvm-strip \
+llvm-symbolizer llvm-tblgen llvm-tli-checker llvm-undname llvm-windres \
+merge-fdata mlir-irdl-to-cpp mlir-linalg-ods-yaml-gen mlir-lsp-server \
+mlir-minimal-opt mlir-minimal-opt-canonicalize mlir-opt mlir-pdll \
+mlir-pdll-lsp-server mlir-query mlir-reduce mlir-rewrite mlir-runner \
+mlir-src-sharder mlir-tblgen mlir-transform-opt mlir-translate modularize \
+nvptx-arch offload-arch opt perf2bolt pp-trace reduce-chunk-list run-clang-tidy \
+sancov sanstats scan-build scan-build-py scan-view tblgen-lsp-server \
+tblgen-to-irdl tco verify-uselistorder wasm-ld yaml2macho-core
 
 complete -o default -o bashdefault -F _llvm_subcommand \
     clang-refactor llvm-cov llvm-lto2 llvm-pdbutil llvm-profdata diagtool hmaptool \
-    lldb-server llvm-remarkutil llvm-xray
+    lldb-server llvm-remarkutil llvm-xray llvm-ctxprof-util llvm-ir2vec
 
 
 

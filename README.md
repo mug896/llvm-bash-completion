@@ -1,6 +1,6 @@
 # LLVM Bash Completion
 
-This is a bash autocomplete function for LLVM 19.1.2.
+This is a bash autocomplete function for LLVM 23.1.7.
 You can download pre-compiled LLVM binary packages from the URL below.  
 
 https://github.com/llvm/llvm-project/releases
