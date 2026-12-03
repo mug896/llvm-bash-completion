@@ -39,19 +39,14 @@ _llvm_footer()
 _llvm_option_list()
 {
     if [[ $cmd == @(llvm-c-test|f18-parse-demo) ]]; then
-        <<< $help sed -E 's/ (--?[[:alnum:]][[:alnum:]_-]*)|./\1\n/g;'
-        if [[ $cmd == f18-parse-demo ]]; then
-            echo -e "-fbackslash\n-fno-backslash\n-Mbackslash\n-Mno-backslash"
-        fi
-    elif [[ $cmd == lldb-server && $cmd2 == @(p|platform) ]]; then
-        <<< $help sed -E 's/[[ ](--?[[:alnum:]][[:alnum:]_-]*)|./\1\n/g;'
+        <<< $help sed -E 's/ (--?[[:alnum:]][][[:alnum:]_-]*)|./\1\n/g'
     elif [[ $cmd == c-index-test ]]; then
         <<< $help sed -En '/c-index-test -/{ s/[^[:alnum:]](-[[:alnum:]-]+=?)|./\1\n/g; p }'
     else
-        <<< $help sed -En '/^[ ]{,10}--?[[:alnum:]]/{ s/, -/\a-/g;
-        tR; :R s/^[ ]{,10}(--?[[:alnum:]][[:alnum:]_+-]*\[?=?)[^\a]*/\1\n/; T;
-        s/(\a(--?[[:alnum:]][[:alnum:]_+-]*\[?=?)[^\a]*)/\2\n/g; s/[[\a]|\n[^\n]*$//g; p }'
-    fi
+        <<< $help sed -En '/^[ ]{,10}--?[[[:alnum:]]/{ s/, -/\a-/g;
+        tR; :R s/^[ ]{,10}(--?[[[:alnum:]][][[:alnum:]_+-]*\[?=?)[^\a]*/\1\n/; T;
+        s/(\a(--?[[[:alnum:]][][[:alnum:]_+-]*\[?=?)[^\a]*)/\2\n/g; s/[[\a]|\n[^\n]*$//g; p }'
+    fi | sed -E '/\[[[:alnum:]_-]+]/{ s/(.*)(\[([^]]+)])(.*)/\1\3\4\n\1\4/ }'
 }
 _llvm_option_list2()
 {
@@ -85,7 +80,7 @@ _llvm()
     elif [[ $cmd == llvm-rc ]]; then
         help=$( $cmd1 /? )
     else
-        help=$({ $cmd1 --help-hidden || $cmd1 --help || $cmd1 -help ;} 2> /dev/null)
+        help=$({ $cmd1 --help-hidden || $cmd1 --help || $cmd1 -help ;} 2>&1)
     fi
 
     if [[ $cur == -*[[*?]* ]]; then
@@ -138,7 +133,7 @@ _llvm_subcommand()
     fi
 
     [[ ${COMP_WORDS[1]} != -* ]] && cmd2=${COMP_WORDS[1]}
-    help=$({ $cmd1 $cmd2 --help-hidden || $cmd1 $cmd2 --help ;} 2> /dev/null )
+    help=$({ $cmd1 $cmd2 --help-hidden || $cmd1 $cmd2 --help ;} 2>&1 )
 
     if [[ $cur == -*[[*?]* ]]; then
         _llvm_search
