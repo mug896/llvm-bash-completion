@@ -131,17 +131,14 @@ _llvm_subcommand()
             hmaptool)
                 words=$(<<< $help sed -En '/^Available commands:/,/\a/{ s/ -.*$//p }') ;;
             lldb-server)
-                words=$'version\ngdbserver\ng\nplatform\np' ;;
+                words=$'v\nversion\ng\ngdbserver\np\nplatform' ;;
         esac
         _llvm_footer
         return
     fi
+
     [[ ${COMP_WORDS[1]} != -* ]] && cmd2=${COMP_WORDS[1]}
-    if [[ $cmd == lldb-server ]]; then
-        help=$( $cmd1 $cmd2 --help 2>&1 )
-    else
-        help=$({ $cmd1 $cmd2 --help-hidden || $cmd1 $cmd2 --help ;} 2>&1 )
-    fi
+    help=$({ $cmd1 $cmd2 --help-hidden || $cmd1 $cmd2 --help ;} 2> /dev/null )
 
     if [[ $cur == -*[[*?]* ]]; then
         _llvm_search
