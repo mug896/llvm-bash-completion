@@ -80,12 +80,12 @@ _llvm()
     local IFS=$' \t\n' cur cur_o prev prev_o prev2 preo
     local cmd=${1##*/} cmd1=$1 cmd2 words comp_line2 help args arr i v
     _llvm_header
-    if [[ $cmd == @(f18-parse-demo|lldb-dap|llvm-lib|llvm-ml|llvm-ml64) ]]; then
+    if [[ $cmd == @(f18-parse-demo|llvm-lib|llvm-ml|llvm-ml64) ]]; then
         help=$( $cmd1 -help 2>&1 )
     elif [[ $cmd == llvm-rc ]]; then
-        help=$( $cmd1 /? 2>&1 )
+        help=$( $cmd1 /? )
     else
-        help=$({ $cmd1 --help-hidden || $cmd1 --help || $cmd1 -help ;} 2>&1 )
+        help=$({ $cmd1 --help-hidden || $cmd1 --help || $cmd1 -help ;} 2> /dev/null)
     fi
 
     if [[ $cur == -*[[*?]* ]]; then
@@ -96,7 +96,7 @@ _llvm()
     
     elif [[ $cur == /* ]]; then
         words=$( _llvm_option_list2 )
-    
+
     elif [[ $cmd == opt && $prev == --passes ]]; then
         words=$(opt --print-passes | sed -E '/^[^ ].+:$/d')
 
