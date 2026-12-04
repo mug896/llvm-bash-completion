@@ -126,7 +126,7 @@ _llvm_subcommand()
             hmaptool)
                 words=$(<<< $help sed -En '/^Available commands:/,/\a/{ s/ -.*$//p }') ;;
             lldb-server)
-                words=$'v\nversion\ng\ngdbserver\np\nplatform' ;;
+                words=$(<<< $help sed -En 's/^[ ]*'"$cmd"' ([^ ]+).*/\1/; s/(.*)\[([[:alnum:]_-]+)]/\1\n\1\2/p') ;;
         esac
         _llvm_footer
         return
