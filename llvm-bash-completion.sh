@@ -44,8 +44,8 @@ _llvm_option_list()
         <<< $help sed -En '/c-index-test -/{ s/[^[:alnum:]](-[[:alnum:]-]+=?)|./\1\n/g; p }'
     else
         <<< $help sed -En '/^[ ]{,10}--?[[[:alnum:]]/{ s/, -/\a-/g;
-        tR; :R s/^[ ]{,10}(--?[[[:alnum:]][][[:alnum:]_+-]*\[?=?)[^\a]*/\1\n/; T;
-        s/(\a(--?[[[:alnum:]][][[:alnum:]_+-]*\[?=?)[^\a]*)/\2\n/g; s/[[\a]|\n[^\n]*$//g; p }'
+        tR; :R s/^[ ]{,10}(--?[[[:alnum:]][][[:alnum:]_+-]*=?)[^\a]*/\1\n/; T;
+        s/(\a(--?[[[:alnum:]][][[:alnum:]_+-]*=?)[^\a]*)/\2\n/g; s/\[(=)|\n[^\n]*$/\1/g; p }' 
     fi | sed -E '/(.*)\[([[:alnum:]_-]+)](.*)/{ s//\1\2\3\n\1\3/ }'
 }
 _llvm_option_list2()
