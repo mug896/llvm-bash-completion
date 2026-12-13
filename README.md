@@ -16,11 +16,11 @@ https://github.com/mug896/clang-bash-completion
 ## Usage
 
 
-This script requires the external command `fsf` to use.  
-Therefore, first install the `fsf` command as follows.  
+This script requires the external command `fzf` to use.  
+Therefore, first install the `fzf` command as follows.  
 
 ```sh
-bash$ sudo apt install fsf
+bash$ sudo apt install fzf
 ```
 
 You can try to search for completion words using the glob characters 
