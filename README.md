@@ -7,9 +7,7 @@ You can download pre-compiled LLVM binary packages from the URL below.
 
 https://github.com/llvm/llvm-project/releases
 
-
-Autocomplete functions for `clang` `clang++` commands can be downloaded separately
-from this url.  
+The completion scripts for the `clang` and `clang++` commands can be downloaded separately from the URL below.
 
 https://github.com/mug896/clang-bash-completion
 
